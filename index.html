@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3f8fe8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>La troupe – calcul mental</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffc93c' font-family='sans-serif' font-weight='bold'%3E×3%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="Le jeu en 3D"></canvas>
+
+  <!-- Étiquettes qui suivent les portes et l'ennemi -->
+  <div id="etiquettes" aria-live="off">
+    <div class="porte" id="porte0"><span class="avant"></span><span class="op"></span><span class="sous"></span></div>
+    <div class="porte" id="porte1"><span class="avant"></span><span class="op"></span><span class="sous"></span></div>
+    <div class="porte" id="porte2"><span class="avant"></span><span class="op"></span><span class="sous"></span></div>
+    <div id="ennemi"><span class="qui"></span><span class="nb"></span></div>
+  </div>
+
+  <!-- Bandeau du haut pendant la course -->
+  <header id="hud" hidden>
+    <div class="ligne">
+      <div id="vies" aria-label="Vies"></div>
+      <div id="troupe"><span class="titre">Ta troupe</span><span id="effectif">0</span></div>
+      <div class="boutons">
+        <button id="btnPause" class="rond" aria-label="Pause">⏸</button>
+      </div>
+    </div>
+    <div id="progression"><div id="barre"></div><span id="etape"></span></div>
+  </header>
+
+  <div id="toast" aria-live="polite"><div class="calc"></div><div class="plus"></div></div>
+  <div id="aide">◀ Glisse le doigt pour choisir une porte ▶</div>
+  <div id="fondu"></div>
+
+  <!-- Menu -->
+  <section id="menu" class="ecran">
+    <div class="carte titre-jeu">
+      <h1>La troupe</h1>
+      <p class="accroche">Choisis vite la meilleure porte<br>et prends le château !</p>
+      <button id="btnJouer" class="gros">▶ Jouer</button>
+      <div class="rangee">
+        <button id="btnSon" class="pastille"></button>
+        <button id="btnMusique" class="pastille"></button>
+      </div>
+      <div class="rangee">
+        <button id="btnCode" class="lien">J'ai un code</button>
+        <button id="btnReglages" class="lien">Réglages du professeur</button>
+      </div>
+      <form id="formCode" hidden>
+        <input id="champCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="ABC-DEF-GHJ" aria-label="Code des réglages">
+        <button class="petit" type="submit">OK</button>
+      </form>
+      <p id="infoCode" class="discret"></p>
+    </div>
+  </section>
+
+  <!-- Réglages -->
+  <section id="reglages" class="ecran" hidden>
+    <div class="carte large">
+      <h2>Réglages du professeur</h2>
+      <div id="formReglages"></div>
+      <div class="partage">
+        <h3>Partager ces réglages aux élèves</h3>
+        <p>Code à écrire au tableau : <strong id="codePartage"></strong></p>
+        <input id="lienPartage" type="text" readonly aria-label="Lien de partage">
+        <div class="rangee">
+          <button id="btnCopier" class="petit">Copier le lien</button>
+          <button id="btnDefaut" class="petit clair">Réglages d'origine</button>
+        </div>
+      </div>
+      <button id="btnRetour" class="gros">✔ Terminé</button>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="ecran" hidden>
+    <div class="carte">
+      <h2>Pause</h2>
+      <button id="btnReprendre" class="gros">▶ Reprendre</button>
+      <div class="rangee">
+        <button id="btnSon2" class="pastille"></button>
+        <button id="btnMusique2" class="pastille"></button>
+      </div>
+      <button id="btnQuitter" class="lien">Quitter la partie</button>
+    </div>
+  </section>
+
+  <!-- Bilan -->
+  <section id="bilan" class="ecran" hidden>
+    <div class="carte large">
+      <h2 id="bilanTitre"></h2>
+      <p id="bilanEtoiles" class="etoiles"></p>
+      <p id="bilanTexte"></p>
+      <div class="chiffres">
+        <div><b id="bilanSeries"></b><span>séries de portes</span></div>
+        <div><b id="bilanBons"></b><span>meilleurs choix</span></div>
+      </div>
+      <div id="bilanErreurs"></div>
+      <button id="btnRejouer" class="gros">↻ Rejouer</button>
+      <button id="btnMenu" class="lien">Retour au menu</button>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">Ce jeu a besoin de JavaScript.</p></noscript>
+</div>
+<script type="module" src="js/jeu.js"></script>
+</body>
+</html>

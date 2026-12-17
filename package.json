@@ -1,0 +1,10 @@
+{
+  "name": "la-troupe",
+  "private": true,
+  "type": "module",
+  "description": "La troupe - jeu de calcul mental (site statique, aucune dépendance à installer)",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  }
+}
